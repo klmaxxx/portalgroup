@@ -50,16 +50,16 @@ def home(request):
     return render(request, "accounts/home.html")
 
 
+posts = []
+
+
+@login_required
 def index(request):
     error = ""
-    posts = {}
+
     if request.method == "POST":
-        form = UserCreationForm(request.POST)
-        user = form.get_user()
-        if len((text := request.form.get("text")).strip()) <= 5:
-            error = "Post text length must be greater than 5 symbols and not empty!"
-        else:
-            posts.append(user: text)
-    else:
-        return render(request, "accounts/index.html")
-    
+        text = request.POST.get("message", "").strip()
+        posts.append({"user": request.user.username, "text": text})
+        return redirect("index")
+
+    return render(request, "accounts/index.html", {"posts": posts, "error": error})
