@@ -46,9 +46,11 @@
     <h2>Posts:</h2>
     <div id="posts">
       {% for post in posts %}
-      <div class="post"><strong>{{ post.user }}:</strong> {{ post.text }}</div>
-      {% empty %}
-      <p>No posts yet.</p>
+      <div class="post">
+        <strong>{{ post.user.username }}:</strong> {{ post.text }}
+        <br />
+        <small>{{ post.created_at }}</small>
+      </div>
       {% endfor %}
     </div>
   </body>

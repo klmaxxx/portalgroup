@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.shortcuts import redirect, render
 
-from .models import Viewer
+from .models import Viewer, Post
 
 
 def register(request):
@@ -59,7 +59,11 @@ def index(request):
 
     if request.method == "POST":
         text = request.POST.get("message", "").strip()
-        posts.append({"user": request.user.username, "text": text})
-        return redirect("index")
+        if text:
+            Post.objects.create(user=request.user, text=text)
+            return redirect("index")
+        else:
+            error = "Сообщение не может быть пустым."
 
+    posts = Post.objects.all().order_by("-created_at")
     return render(request, "accounts/index.html", {"posts": posts, "error": error})
